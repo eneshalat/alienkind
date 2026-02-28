@@ -1,47 +1,89 @@
-# Svelte + TS + Vite
+# Alienkind 🌟
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+Alienkind is a decentralized, 3D celestial canvas where users can cast their messages into the digital void. Each "Star" is a unique ERC721 NFT minted on the Monad blockchain, carrying a permanent, on-chain message.
 
-## Recommended IDE Setup
+![Svelte](https://img.shields.io/badge/Svelte-4A4A55?style=for-the-badge&logo=svelte&logoColor=FF3E00)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.dot.js&logoColor=white)
+![Solidity](https://img.shields.io/badge/Solidity-%23363636.svg?style=for-the-badge&logo=solidity&logoColor=white)
+![Monad](https://img.shields.io/badge/Monad-Testnet-purple?style=for-the-badge)
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## ✨ Features
 
-## Need an official Svelte framework?
+- **On-Chain Message Casting:** Mint unique ERC721 "Star" NFTs with base64-encoded messages stored directly on the Monad blockchain.
+- **3D Celestial Visualization:** An immersive 3D universe powered by **Threlte (Three.js + Svelte)**. Each star's position is deterministically generated based on its Token ID.
+- **Interactive Stargazing:** Navigate through the void and click on stars to reveal their secrets—viewing the message, owner address, and original transaction hash.
+- **Real-time Synchronization:** Automatically fetches and updates the star field as new stars are "born" on-chain.
+- **Wallet Integration:** Seamless connection with Web3 wallets (MetaMask, Rabby, etc.) using `viem`.
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+## 🚀 Tech Stack
 
-## Technical considerations
+### Frontend
+- **Framework:** [Svelte 5](https://svelte.dev/) (utilizing runes for reactive state management).
+- **3D Engine:** [Threlte](https://threlte.xyz/) (Three.js integration for Svelte).
+- **Blockchain Interface:** [viem](https://viem.sh/) for lightweight, type-safe Ethereum interactions.
+- **Build Tool:** [Vite](https://vitejs.dev/).
 
-**Why use this over SvelteKit?**
+### Smart Contracts
+- **Language:** [Solidity ^0.8.24](https://soliditylang.org/).
+- **Standard:** ERC721 (Non-Fungible Tokens) using [OpenZeppelin](https://openzeppelin.com/contracts/).
+- **Development Environment:** [Hardhat](https://hardhat.org/).
+- **Network:** [Monad Testnet](https://www.monad.xyz/).
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+## 🛠️ Getting Started
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+### Prerequisites
+- Node.js (v18+)
+- A Web3 Wallet (e.g., MetaMask) configured for Monad Testnet.
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+### Frontend Setup
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+2. **Configure Environment Variables:**
+   Create a `.env` file in the root directory:
+   ```env
+   VITE_FACTORY_ADDRESS=0xYourContractAddressHere
+   ```
 
-**Why include `.vscode/extensions.json`?**
+3. **Run Development Server:**
+   ```bash
+   npm run dev
+   ```
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+### Contracts Setup
 
-**Why enable `allowJs` in the TS template?**
+1. **Navigate to contracts directory:**
+   ```bash
+   cd contracts
+   npm install
+   ```
 
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
+2. **Compile Contracts:**
+   ```bash
+   npx hardhat compile
+   ```
 
-**Why is HMR not preserving my local component state?**
+3. **Deploy to Monad Testnet:**
+   Ensure you have a `.env` file in the `contracts/` folder with your `PRIVATE_KEY` and `MONAD_RPC_URL`.
+   ```bash
+   npm run deploy:monad
+   ```
 
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
+## 📁 Project Structure
 
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
+- `src/` - Frontend source code.
+  - `lib/components/` - Svelte and Threlte components (Star, Scene, Overlay, etc.).
+  - `lib/stores/` - Reactive state management for stars and wallet.
+  - `lib/monad.ts` - Monad network configuration and viem clients.
+- `contracts/` - Blockchain source code.
+  - `src/StarFactory.sol` - The core ERC721 smart contract.
+  - `test/` - Smart contract unit tests.
+  - `script/` - Deployment scripts.
 
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
-```
+## 📜 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
