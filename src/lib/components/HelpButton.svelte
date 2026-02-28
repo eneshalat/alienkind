@@ -16,20 +16,18 @@
 
 <style>
   .help-btn {
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    background: none;
-    border: 1px solid rgba(80, 120, 255, 0.28);
+    background: rgba(15, 20, 45, 0.45);
+    border: 1px solid rgba(80, 120, 255, 0.25);
     color: rgba(100, 145, 255, 0.55);
     font-family: 'JetBrains Mono', 'Courier New', monospace;
     font-size: 0.72rem;
     letter-spacing: 0.08em;
-    padding: 0.28rem 0.55rem;
+    padding: 0.4rem 0.65rem;
     cursor: pointer;
-    z-index: 50;
     transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
     line-height: 1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .help-btn:hover {
