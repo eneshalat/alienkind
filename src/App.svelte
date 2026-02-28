@@ -3,6 +3,7 @@
   import MessageOverlay from './lib/components/MessageOverlay.svelte'
   import CastStar from './lib/components/CastStar.svelte'
   import Stargazing from './lib/components/Stargazing.svelte'
+  import HelpButton from './lib/components/HelpButton.svelte'
   import type { StarData } from './lib/stores/stars'
 
   let selected = $state<StarData | null>(null)
@@ -29,3 +30,4 @@
 {/if}
 
 <CastStar />
+<HelpButton />

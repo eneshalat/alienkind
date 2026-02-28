@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { createWalletClient, custom } from 'viem'
+  import { createWalletClient, custom, parseEventLogs } from 'viem'
   import { monadTestnet, publicClient } from '../monad'
   import { STAR_FACTORY_ABI } from '../abi'
   import { encodeBase64 } from '../utils/decode'
-  import { refreshStars } from '../stores/stars'
+  import { refreshStars, setNewbornId } from '../stores/stars'
 
   const FACTORY_ADDRESS = (import.meta.env.VITE_FACTORY_ADDRESS ?? '0x0000000000000000000000000000000000000000') as `0x${string}`
   const isMock = FACTORY_ADDRESS === '0x0000000000000000000000000000000000000000'
@@ -53,11 +53,18 @@
       })
 
       txHash = hash
-      await publicClient.waitForTransactionReceipt({ hash })
+      const receipt = await publicClient.waitForTransactionReceipt({ hash })
+
+      // Parse StarBorn event to get the new token ID
+      const logs = parseEventLogs({ abi: STAR_FACTORY_ABI, eventName: 'StarBorn', logs: receipt.logs })
+      const mintedId = logs[0]?.args?.tokenId !== undefined ? Number(logs[0].args.tokenId) : null
+      if (mintedId !== null) setNewbornId(mintedId)
 
       message = ''
       status = 'success'
       await refreshStars()
+      // Clear newborn after animation finishes (~5s)
+      setTimeout(() => { setNewbornId(null) }, 5000)
       setTimeout(() => { status = 'idle'; txHash = '' }, 4000)
     } catch (err: unknown) {
       const e = err as { shortMessage?: string; message?: string }

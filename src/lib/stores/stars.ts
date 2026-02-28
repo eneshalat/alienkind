@@ -10,7 +10,7 @@ export interface StarData {
   txHash: string
 }
 
-// 2D flat layout — 1 world unit = 1 CSS pixel (orthographic camera sized to window)
+// 1 world unit = 1 CSS pixel; Z spread gives depth when orbiting
 const VW = typeof window !== 'undefined' ? window.innerWidth : 1280
 const VH = typeof window !== 'undefined' ? window.innerHeight : 720
 
@@ -19,7 +19,11 @@ function seededPosition(seed: number): [number, number, number] {
     const x = Math.sin(seed * 9301 + n * 49297 + 233720) * 139968
     return x - Math.floor(x)
   }
-  return [(rng(0) - 0.5) * VW * 0.8, (rng(1) - 0.5) * VH * 0.8, 0]
+  return [
+    (rng(0) - 0.5) * VW  * 0.85,
+    (rng(1) - 0.5) * VH  * 0.85,
+    (rng(2) - 0.5) * 700,          // ±350 units deep
+  ]
 }
 
 const FACTORY_ADDRESS = (import.meta.env.VITE_FACTORY_ADDRESS ?? '') as `0x${string}`
@@ -120,9 +124,15 @@ async function fetchStars(): Promise<StarData[]> {
 
 const _stars = writable<StarData[]>([])
 const _loading = writable(true)
+const _newbornId = writable<number | null>(null)
 
 export const stars = { subscribe: _stars.subscribe }
 export const starsLoading = { subscribe: _loading.subscribe }
+export const newbornId = { subscribe: _newbornId.subscribe }
+
+export function setNewbornId(id: number | null) {
+  _newbornId.set(id)
+}
 
 export async function refreshStars(): Promise<void> {
   _loading.set(true)

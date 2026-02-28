@@ -1,8 +1,8 @@
 <script lang="ts">
   import { T, useThrelte } from '@threlte/core'
   import { interactivity } from '@threlte/extras'
-  import { Color, FogExp2 } from 'three'
-  import OrthoCamera from './OrthoCamera.svelte'
+  import { CanvasTexture, FogExp2 } from 'three'
+  import PerspCamera from './PerspCamera.svelte'
   import Stars from './Stars.svelte'
 
   interface Props {
@@ -16,11 +16,24 @@
   interactivity()
 
   const { scene } = useThrelte()
-  scene.background = new Color(0x010108)
-  scene.fog = new FogExp2(0x010108, 0.003)
+
+  // Diagonal gradient skybox: deep violet top-left → deep blue bottom-right
+  const bgCanvas = document.createElement('canvas')
+  bgCanvas.width  = 512
+  bgCanvas.height = 512
+  const ctx  = bgCanvas.getContext('2d')!
+  const grad = ctx.createLinearGradient(0, 0, 512, 512)
+  grad.addColorStop(0,    '#0e0525')  // violet corner
+  grad.addColorStop(0.45, '#030115')  // dark centre
+  grad.addColorStop(1,    '#010812')  // blue corner
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, 512, 512)
+  scene.background = new CanvasTexture(bgCanvas)
+
+  scene.fog = new FogExp2(0x030215, 0.002)
 </script>
 
-<OrthoCamera />
+<PerspCamera />
 
 <T.AmbientLight color={0x334466} intensity={1.5} />
 <T.PointLight position={[0, 0, 200]} color={0x2244aa} intensity={3} distance={2000} />

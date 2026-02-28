@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { stars } from '../stores/stars'
+  import { stars, newbornId } from '../stores/stars'
+  import { viewerAddress } from '../wallet'
   import Star from './Star.svelte'
 
   interface Props {
@@ -18,6 +19,8 @@
   <Star
     position={star.position}
     id={star.id}
+    born={star.id === $newbornId}
+    owned={!!$viewerAddress && star.owner.toLowerCase() === $viewerAddress}
     onclick={handleClick}
   />
 {/each}
